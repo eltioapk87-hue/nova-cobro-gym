@@ -1,0 +1,57 @@
+
+workflows:
+  android-workflow:
+    name: Build NOVA COBRO GYM AAB
+    max_build_duration: 60
+    instance_type: linux_x2
+
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+
+    environment:
+      android_signing:
+        - nova_cobro_keystore
+
+    scripts:
+      - name: Prepare Android build and signing
+        script: |
+          set -e
+          chmod +x ./gradlew
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+
+          if [ -n "${CM_KEYSTORE_PATH:-}" ]; then
+            export KEYSTORE_PATH="$CM_KEYSTORE_PATH"
+          fi
+          if [ -n "${CM_KEYSTORE_PASSWORD:-}" ]; then
+            export STORE_PASSWORD="$CM_KEYSTORE_PASSWORD"
+          fi
+          if [ -n "${CM_KEY_PASSWORD:-}" ]; then
+            export KEY_PASSWORD="$CM_KEY_PASSWORD"
+          fi
+
+          test -n "${KEYSTORE_PATH:-}" || { echo "ERROR: Android keystore not connected."; exit 1; }
+          test -f "$KEYSTORE_PATH" || { echo "ERROR: Keystore file not found."; exit 1; }
+          test -n "${STORE_PASSWORD:-}" || { echo "ERROR: Keystore password missing."; exit 1; }
+          test -n "${KEY_PASSWORD:-}" || { echo "ERROR: Key password missing."; exit 1; }
+
+      - name: Build signed Android App Bundle
+        script: |
+          set -e
+          ./gradlew --no-daemon bundleRelease
+
+    artifacts:
+      - app/build/outputs/bundle/release/*.aab
+      - app/build/outputs/mapping/release/mapping.txt
+
+    publishing:
+      email:
+        recipients:
+          - eltioapk87@gmail.com
+        notify:
+          success: true
+          failure: true
