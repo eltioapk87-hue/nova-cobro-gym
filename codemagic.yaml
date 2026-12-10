@@ -1,5 +1,3 @@
-
-
 workflows:
   android-workflow:
     name: Build NOVA COBRO GYM AAB
@@ -17,14 +15,12 @@ workflows:
     environment:
       android_signing:
         - nova_cobro_keystore
-
     scripts:
       - name: Prepare Android build and signing
         script: |
           set -e
           chmod +x ./gradlew
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
-
           if [ -n "${CM_KEYSTORE_PATH:-}" ]; then
             export KEYSTORE_PATH="$CM_KEYSTORE_PATH"
           fi
@@ -34,7 +30,6 @@ workflows:
           if [ -n "${CM_KEY_PASSWORD:-}" ]; then
             export KEY_PASSWORD="$CM_KEY_PASSWORD"
           fi
-
           test -n "${KEYSTORE_PATH:-}" || { echo "ERROR: Android keystore not connected."; exit 1; }
           test -f "$KEYSTORE_PATH" || { echo "ERROR: Keystore file not found."; exit 1; }
           test -n "${STORE_PASSWORD:-}" || { echo "ERROR: Keystore password missing."; exit 1; }
@@ -43,8 +38,7 @@ workflows:
       - name: Build signed Android App Bundle
         script: |
           set -e
-          ./gradlew --no-daemon bundleRelease
-
+          ./gradlew --no-daemon :app:bundleRelease
     artifacts:
       - app/build/outputs/bundle/release/*.aab
       - app/build/outputs/mapping/release/mapping.txt

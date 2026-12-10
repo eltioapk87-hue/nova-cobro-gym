@@ -1,38 +1,22 @@
-# Herramienta Administrativa de Eliminación de Cuentas — NOVA COBRO GYM
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-Este directorio contiene el procedimiento y script del lado servidor (`firebase-admin`) para atender solicitudes externas recibidas en `eltioapk87@gmail.com` desde `delete-account.html` (`com.aistudio.cobranzas.kxmp`).
+# Run and deploy your AI Studio app
 
-> **Importante:** Nunca incluyas archivos de credenciales de cuenta de servicio (`service-account.json`) en este repositorio ni dentro del APK Android (`app/`).
+This contains everything you need to run your app locally.
 
-## Flujo de verificación y borrado
+View your app in AI Studio: https://ai.studio/apps/de1dd1a5-32ae-4add-89ab-da8a5dac263b
 
-1. **Verificación de titularidad:** Confirmar que el correo recibido en `eltioapk87@gmail.com` proviene exactamente de la misma dirección de correo de Google registrada en NOVA COBRO GYM (o que el solicitante respondió desde esa dirección confirmando la eliminación). Nunca solicitar contraseñas ni códigos OTP.
-2. **Instalación de dependencias administrativas (en entorno administrativo seguro):**
-   ```bash
-   cd admin-tools
-   npm install
-   ```
-3. **Configurar credencial administrativa mediante variable de entorno:**
-   ```bash
-   export GOOGLE_APPLICATION_CREDENTIALS="/ruta/segura/service-account.json"
-   ```
-4. **Inspección previa (`--dry-run`):**
-   ```bash
-   node delete-user-account.mjs \
-     --email usuario@gmail.com \
-     --verified-sender-email usuario@gmail.com \
-     --dry-run
-   ```
-5. **Ejecución permanente y verificación automática (`--confirm-execute`):**
-   ```bash
-   node delete-user-account.mjs \
-     --email usuario@gmail.com \
-     --verified-sender-email usuario@gmail.com \
-     --confirm-execute
-   ```
-   El script:
-   - Resuelve el `uid` en Firebase Authentication por correo (`getUserByEmail`).
-   - Ejecuta `firestore.recursiveDelete` sobre `/users/{uid}` en la base `ai-studio-android-novacobr-de1dd1a5-32ae-4add-89ab-da8a5dac263b` (`clients`, `payments`, `measurements`, `backups`, `settings` y documento raíz).
-   - Elimina la cuenta en Firebase Authentication (`deleteUser(uid)`).
-   - Verifica que queden `0` documentos en Firestore y que `getUser(uid)` devuelva `auth/user-not-found`.
-6. **Sin retención innecesaria:** Confirmar la eliminación al solicitante y no conservar copias ni exportaciones personales tras finalizar el proceso.
+## Run Locally
+
+**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+
+
+1. Open Android Studio
+2. Select **Open** and choose the directory containing this project
+3. Allow Android Studio to fix any incompatibilities as it imports the project.
+4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
+5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
+6. Run the app on an emulator or physical device
+7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
