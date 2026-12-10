@@ -15,8 +15,10 @@ workflows:
     environment:
       android_signing:
         - nova_cobro_keystore
+      java: 21
     scripts:
-      - name: Prepare Android build and signing
+      # Un solo paso: las variables "export" no pasan de un paso de Codemagic a otro.
+      - name: Build signed Android App Bundle
         script: |
           set -e
           chmod +x ./gradlew
@@ -34,11 +36,16 @@ workflows:
           test -f "$KEYSTORE_PATH" || { echo "ERROR: Keystore file not found."; exit 1; }
           test -n "${STORE_PASSWORD:-}" || { echo "ERROR: Keystore password missing."; exit 1; }
           test -n "${KEY_PASSWORD:-}" || { echo "ERROR: Key password missing."; exit 1; }
+          test "${CM_KEY_ALIAS:-upload}" = "upload" || { echo "ERROR: Key alias must be 'upload'."; exit 1; }
+          ./gradlew --no-daemon :app:bundleRelease
 
-      - name: Build signed Android App Bundle
+      - name: Verify AAB signature
         script: |
           set -e
-          ./gradlew --no-daemon :app:bundleRelease
+          AAB=app/build/outputs/bundle/release/app-release.aab
+          test -f "$AAB" || { echo "ERROR: AAB not generated."; exit 1; }
+          LC_ALL=C jarsigner -J-Duser.language=en -verify "$AAB" | grep -q "jar verified" || { echo "ERROR: AAB is not signed."; exit 1; }
+          keytool -printcert -jarfile "$AAB"
     artifacts:
       - app/build/outputs/bundle/release/*.aab
       - app/build/outputs/mapping/release/mapping.txt
