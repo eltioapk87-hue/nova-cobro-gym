@@ -1,0 +1,14 @@
+{
+  "name": "nova-cobro-gym-admin-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Administrative Firebase account and data deletion tool for NOVA COBRO GYM (com.aistudio.cobranzas.kxmp)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test delete-user-account.test.mjs",
+    "delete-account": "node delete-user-account.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "NOVA COBRO GYM",
+  "description": "Sistema local de gestión de clientes, membresías, cobros y mediciones de gimnasio",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

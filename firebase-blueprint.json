@@ -1,0 +1,340 @@
+{
+  "entities": {
+    "ClientDoc": {
+      "title": "ClientDoc",
+      "description": "Gym client and membership status details",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user ID"
+        },
+        "localId": {
+          "type": "number",
+          "description": "Room local client ID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the client"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number"
+        },
+        "joinDate": {
+          "type": "number",
+          "description": "Join date in milliseconds"
+        },
+        "membershipType": {
+          "type": "string",
+          "description": "Membership payment frequency"
+        },
+        "membershipFee": {
+          "type": "number",
+          "description": "Cost per membership interval"
+        },
+        "paidAmount": {
+          "type": "number",
+          "description": "Total accumulated payment amount"
+        },
+        "lastPaymentDate": {
+          "type": "number",
+          "description": "Timestamp of most recent payment"
+        },
+        "nextDueDate": {
+          "type": "number",
+          "description": "Next expiration timestamp"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Client notes"
+        },
+        "status": {
+          "type": "string",
+          "description": "Client status: ACTIVO or INACTIVO"
+        },
+        "isPaidToday": {
+          "type": "boolean",
+          "description": "Whether payment was made today"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when client was uploaded"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last modification"
+        }
+      },
+      "required": ["userId", "name", "membershipType", "membershipFee", "status"]
+    },
+    "PaymentDoc": {
+      "title": "PaymentDoc",
+      "description": "Individual payment transaction record",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user ID"
+        },
+        "localId": {
+          "type": "number",
+          "description": "Room local payment ID"
+        },
+        "clientId": {
+          "type": "number",
+          "description": "Room local client ID reference"
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Name of client at time of payment"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Payment amount collected"
+        },
+        "date": {
+          "type": "number",
+          "description": "Payment date in milliseconds"
+        },
+        "membershipType": {
+          "type": "string",
+          "description": "Frequency covered by payment"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment method used"
+        },
+        "previousDueDate": {
+          "type": "number",
+          "description": "Due date prior to payment"
+        },
+        "nextDueDateAfter": {
+          "type": "number",
+          "description": "Due date after applying payment"
+        },
+        "note": {
+          "type": "string",
+          "description": "Payment note or receipt detail"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when record was uploaded"
+        }
+      },
+      "required": ["userId", "clientId", "clientName", "amount", "date", "membershipType"]
+    },
+    "MeasurementDoc": {
+      "title": "MeasurementDoc",
+      "description": "Body measurement and workout routine entry",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user ID"
+        },
+        "localId": {
+          "type": "number",
+          "description": "Room local measurement ID"
+        },
+        "clientId": {
+          "type": "number",
+          "description": "Room local client ID"
+        },
+        "date": {
+          "type": "number",
+          "description": "Measurement date in milliseconds"
+        },
+        "weight": {
+          "type": "number",
+          "description": "Weight in kg"
+        },
+        "chest": {
+          "type": "number",
+          "description": "Chest measurement in cm"
+        },
+        "arm1": {
+          "type": "number",
+          "description": "Arm 1 measurement in cm"
+        },
+        "arm2": {
+          "type": "number",
+          "description": "Arm 2 measurement in cm"
+        },
+        "abdomen": {
+          "type": "number",
+          "description": "Abdomen measurement in cm"
+        },
+        "glutes": {
+          "type": "number",
+          "description": "Glutes measurement in cm"
+        },
+        "thigh1": {
+          "type": "number",
+          "description": "Thigh 1 measurement in cm"
+        },
+        "thigh2": {
+          "type": "number",
+          "description": "Thigh 2 measurement in cm"
+        },
+        "calf1": {
+          "type": "number",
+          "description": "Calf 1 measurement in cm"
+        },
+        "calf2": {
+          "type": "number",
+          "description": "Calf 2 measurement in cm"
+        },
+        "leg1": {
+          "type": "number",
+          "description": "Leg 1 measurement in cm"
+        },
+        "leg2": {
+          "type": "number",
+          "description": "Leg 2 measurement in cm"
+        },
+        "mondayPlan": {
+          "type": "string",
+          "description": "Routine for Monday"
+        },
+        "tuesdayPlan": {
+          "type": "string",
+          "description": "Routine for Tuesday"
+        },
+        "wednesdayPlan": {
+          "type": "string",
+          "description": "Routine for Wednesday"
+        },
+        "thursdayPlan": {
+          "type": "string",
+          "description": "Routine for Thursday"
+        },
+        "fridayPlan": {
+          "type": "string",
+          "description": "Routine for Friday"
+        },
+        "saturdayPlan": {
+          "type": "string",
+          "description": "Routine for Saturday"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Routine notes"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when measurement was created"
+        }
+      },
+      "required": ["userId", "clientId", "date"]
+    },
+    "BackupDoc": {
+      "title": "BackupDoc",
+      "description": "Full snapshot backup of gym business data",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user ID"
+        },
+        "clientsCount": {
+          "type": "number",
+          "description": "Total clients included in backup"
+        },
+        "paymentsCount": {
+          "type": "number",
+          "description": "Total payments included in backup"
+        },
+        "measurementsCount": {
+          "type": "number",
+          "description": "Total measurements included in backup"
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Backup creation timestamp in ms"
+        },
+        "backupDataJson": {
+          "type": "string",
+          "description": "Serialized JSON snapshot string of clients, payments, measurements and settings"
+        },
+        "status": {
+          "type": "string",
+          "description": "Backup status, e.g., EXITOSO"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of backup creation"
+        }
+      },
+      "required": ["userId", "clientsCount", "paymentsCount", "measurementsCount", "timestamp", "backupDataJson", "status"]
+    },
+    "SettingsDoc": {
+      "title": "SettingsDoc",
+      "description": "User preferences and gym configuration",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user ID"
+        },
+        "gymName": {
+          "type": "string",
+          "description": "Gym / Business name"
+        },
+        "isDarkMode": {
+          "type": "boolean",
+          "description": "Theme preference"
+        },
+        "defaultMonthlyFee": {
+          "type": "number",
+          "description": "Default monthly membership fee"
+        },
+        "defaultBiweeklyFee": {
+          "type": "number",
+          "description": "Default biweekly membership fee"
+        },
+        "lastBackupTimestamp": {
+          "type": "number",
+          "description": "Timestamp of last successful backup"
+        },
+        "lastBackupStatus": {
+          "type": "string",
+          "description": "Status message of last backup"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of settings update"
+        }
+      },
+      "required": ["userId", "gymName"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/clients/{clientId}": {
+      "schema": "ClientDoc",
+      "description": "Clients registered by the business owner"
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": "PaymentDoc",
+      "description": "Payments and receipts recorded by the business owner"
+    },
+    "/users/{userId}/measurements/{measurementId}": {
+      "schema": "MeasurementDoc",
+      "description": "Body measurements and training routines for clients"
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": "BackupDoc",
+      "description": "Historical backup snapshots with full JSON dump for recovery"
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": "SettingsDoc",
+      "description": "Business settings and application preferences"
+    }
+  }
+}

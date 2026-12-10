@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">NOVA COBRO GYM</string>
+    <string name="privacy_policy_url" translatable="false">https://bespoke-kelpie-57af18.netlify.app/</string>
+    <string name="data_deletion_url" translatable="false">https://bespoke-kelpie-57af18.netlify.app/delete-account.html</string>
+</resources>
+
+

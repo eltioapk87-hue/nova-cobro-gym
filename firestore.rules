@@ -1,0 +1,157 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidClient(data, userId) {
+      return data.userId == userId &&
+        data.name is string && data.name.size() > 0 && data.name.size() <= 150 &&
+        (!('phone' in data) || data.phone == null || (data.phone is string && data.phone.size() <= 50)) &&
+        (!('membershipType' in data) || (data.membershipType is string && data.membershipType.size() <= 50)) &&
+        (!('membershipFee' in data) || data.membershipFee is number) &&
+        (!('paidAmount' in data) || data.paidAmount is number) &&
+        (!('notes' in data) || data.notes == null || (data.notes is string && data.notes.size() <= 1000)) &&
+        (!('status' in data) || (data.status is string && data.status.size() <= 30)) &&
+        (!('isPaidToday' in data) || data.isPaidToday is bool) &&
+        (!('localId' in data) || data.localId is number) &&
+        (!('joinDate' in data) || data.joinDate is number) &&
+        (!('lastPaymentDate' in data) || data.lastPaymentDate is number) &&
+        (!('nextDueDate' in data) || data.nextDueDate is number) &&
+        (!('createdAt' in data) || data.createdAt is timestamp) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidPayment(data, userId) {
+      return data.userId == userId &&
+        data.clientName is string && data.clientName.size() > 0 && data.clientName.size() <= 150 &&
+        data.amount is number && data.amount >= 0 &&
+        (!('membershipType' in data) || (data.membershipType is string && data.membershipType.size() <= 50)) &&
+        (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 50)) &&
+        (!('note' in data) || data.note == null || (data.note is string && data.note.size() <= 1000)) &&
+        (!('localId' in data) || data.localId is number) &&
+        (!('clientId' in data) || data.clientId is number) &&
+        (!('date' in data) || data.date is number) &&
+        (!('previousDueDate' in data) || data.previousDueDate is number) &&
+        (!('nextDueDateAfter' in data) || data.nextDueDateAfter is number) &&
+        (!('createdAt' in data) || data.createdAt is timestamp);
+    }
+
+    function isValidMeasurement(data, userId) {
+      return data.userId == userId &&
+        (!('localId' in data) || data.localId is number) &&
+        (!('clientId' in data) || data.clientId is number) &&
+        (!('date' in data) || data.date is number) &&
+        (!('weight' in data) || data.weight == null || data.weight is number) &&
+        (!('chest' in data) || data.chest == null || data.chest is number) &&
+        (!('arm1' in data) || data.arm1 == null || data.arm1 is number) &&
+        (!('arm2' in data) || data.arm2 == null || data.arm2 is number) &&
+        (!('abdomen' in data) || data.abdomen == null || data.abdomen is number) &&
+        (!('glutes' in data) || data.glutes == null || data.glutes is number) &&
+        (!('thigh1' in data) || data.thigh1 == null || data.thigh1 is number) &&
+        (!('thigh2' in data) || data.thigh2 == null || data.thigh2 is number) &&
+        (!('calf1' in data) || data.calf1 == null || data.calf1 is number) &&
+        (!('calf2' in data) || data.calf2 == null || data.calf2 is number) &&
+        (!('leg1' in data) || data.leg1 == null || data.leg1 is number) &&
+        (!('leg2' in data) || data.leg2 == null || data.leg2 is number) &&
+        (!('mondayPlan' in data) || data.mondayPlan == null || (data.mondayPlan is string && data.mondayPlan.size() <= 1000)) &&
+        (!('tuesdayPlan' in data) || data.tuesdayPlan == null || (data.tuesdayPlan is string && data.tuesdayPlan.size() <= 1000)) &&
+        (!('wednesdayPlan' in data) || data.wednesdayPlan == null || (data.wednesdayPlan is string && data.wednesdayPlan.size() <= 1000)) &&
+        (!('thursdayPlan' in data) || data.thursdayPlan == null || (data.thursdayPlan is string && data.thursdayPlan.size() <= 1000)) &&
+        (!('fridayPlan' in data) || data.fridayPlan == null || (data.fridayPlan is string && data.fridayPlan.size() <= 1000)) &&
+        (!('saturdayPlan' in data) || data.saturdayPlan == null || (data.saturdayPlan is string && data.saturdayPlan.size() <= 1000)) &&
+        (!('notes' in data) || data.notes == null || (data.notes is string && data.notes.size() <= 2000)) &&
+        (!('createdAt' in data) || data.createdAt is timestamp);
+    }
+
+    function isValidBackup(data, userId) {
+      return data.userId == userId &&
+        data.clientsCount is number && data.clientsCount >= 0 &&
+        data.paymentsCount is number && data.paymentsCount >= 0 &&
+        data.measurementsCount is number && data.measurementsCount >= 0 &&
+        data.backupDataJson is string && data.backupDataJson.size() > 0 && data.backupDataJson.size() <= 1000000 &&
+        (!('status' in data) || (data.status is string && data.status.size() <= 50)) &&
+        (!('timestamp' in data) || data.timestamp is number) &&
+        (!('createdAt' in data) || data.createdAt is timestamp);
+    }
+
+    function isValidSettings(data, userId) {
+      return data.userId == userId &&
+        (!('gymName' in data) || (data.gymName is string && data.gymName.size() <= 100)) &&
+        (!('isDarkMode' in data) || data.isDarkMode is bool) &&
+        (!('defaultMonthlyFee' in data) || data.defaultMonthlyFee is number) &&
+        (!('defaultBiweeklyFee' in data) || data.defaultBiweeklyFee is number) &&
+        (!('lastBackupTimestamp' in data) || data.lastBackupTimestamp is number) &&
+        (!('lastBackupStatus' in data) || (data.lastBackupStatus is string && data.lastBackupStatus.size() <= 100)) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    match /users/{userId} {
+      allow get, list: if isOwner(userId);
+      allow create, update: if isOwner(userId);
+      allow delete: if isOwner(userId);
+
+      match /clients/{clientId} {
+        allow get: if isOwner(userId) && isValidId(clientId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(clientId) && isValidClient(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(clientId) && isValidClient(incoming(), userId) && incoming().userId == existing().userId;
+        allow delete: if isOwner(userId) && isValidId(clientId);
+      }
+
+      match /payments/{paymentId} {
+        allow get: if isOwner(userId) && isValidId(paymentId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(paymentId) && isValidPayment(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(paymentId) && isValidPayment(incoming(), userId) && incoming().userId == existing().userId;
+        allow delete: if isOwner(userId) && isValidId(paymentId);
+      }
+
+      match /measurements/{measurementId} {
+        allow get: if isOwner(userId) && isValidId(measurementId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(measurementId) && isValidMeasurement(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(measurementId) && isValidMeasurement(incoming(), userId) && incoming().userId == existing().userId;
+        allow delete: if isOwner(userId) && isValidId(measurementId);
+      }
+
+      match /backups/{backupId} {
+        allow get: if isOwner(userId) && isValidId(backupId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(backupId) && isValidBackup(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(backupId) && isValidBackup(incoming(), userId) && incoming().userId == existing().userId;
+        allow delete: if isOwner(userId) && isValidId(backupId);
+      }
+
+      match /settings/{settingId} {
+        allow get: if isOwner(userId) && isValidId(settingId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(settingId) && isValidSettings(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(settingId) && isValidSettings(incoming(), userId) && incoming().userId == existing().userId;
+        allow delete: if isOwner(userId) && isValidId(settingId);
+      }
+    }
+  }
+}
